@@ -1,0 +1,36 @@
+/* World tags over threats and arrows for those out of frame. */
+.tag { position: absolute; left: 0; top: 0; display: grid; justify-items: center; row-gap: 0; white-space: nowrap; }
+.tag-line { display: flex; font-size: 20px; line-height: 1; border: 2px solid var(--ink); background: var(--paper); }
+.tag-name { padding: 4px 8px 4px; }
+.tag-doing { padding: 4px 8px; background: var(--ink); color: var(--paper); font-weight: 700; }
+.tag-doing:empty, .tag-name:empty { display: none; }
+.tag-answer { font-size: 18px; line-height: 1; font-weight: 700; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-top: 0; padding: 2px 9px 3px; margin-top: -2px; }
+.pointer { display: block; width: 24px; height: 15px; margin-top: -4px; }
+.pointer svg { display: block; }
+.tag-answer:empty { display: none; }
+.tail { position: absolute; left: 50%; top: 50%; height: 26px; margin-top: -13px; z-index: -1; transform-origin: 0 50%; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.tail::after { content: ""; position: absolute; inset: 3px 12px 3px 0; background: var(--paper); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.tag.hot .tail { background: var(--red); }
+.tag.small .tag-line { font-size: 17px; border-width: 1.5px; }
+.tag.small .tag-name { padding: 2px 6px; }
+.tag.hot .tag-doing { background: var(--red); }
+.tag.hot .tag-line { border-color: var(--red); }
+.tag.open .tag-doing { background: var(--amber); color: var(--ink); }
+.edge { position: absolute; left: 0; top: 0; display: flex; align-items: center; column-gap: 8px; white-space: nowrap; }
+.edge.flip { flex-direction: row-reverse; }
+.edge-arrow { display: block; width: 30px; height: 30px; }
+.edge-word { font-size: 19px; color: #f8ecc9; -webkit-text-stroke: 4.5px rgba(24, 35, 63, 0.95); paint-order: stroke fill; }
+.edge.hot .edge-word { -webkit-text-stroke-color: var(--red); }
+
+/* Life over the wounded. */
+.lifebar { position: absolute; left: 0; top: 0; width: 84px; height: 9px; box-sizing: border-box; border: 2px solid var(--ink); background: linear-gradient(90deg, var(--red) calc(var(--k, 1) * 100%), #efe3c4 0); }
+
+/* A piece just put up: its name, a green BUILT, what it answers. */
+.tag.made .tag-doing { background: #2f7d48; }
+.tag.made .tag-line { border-color: #2f7d48; }
+.tag.made .tail { background: #2f7d48; }
+
+/* A hand at a post: smaller than a threat's tag, its post in indigo. */
+.tag.duty .tag-doing { padding: 2px 6px; }
+.tag.duty .tag-answer { font-size: 17px; padding: 1px 7px 2px; }
+.tag.duty.unfed .tag-answer { color: var(--red); }

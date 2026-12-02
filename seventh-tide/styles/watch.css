@@ -1,0 +1,45 @@
+/* The watch bill: the night drawn across the top, three columns under it. */
+.sheet-watch .slip-body { padding: 8px 30px 20px; }
+.screen-watch .sheet-head { margin-bottom: 6px; padding-bottom: 2px; border-bottom: 0; }
+.screen-watch .sheet-title { font-size: 60px; flex: none; }
+.wb-night { flex: 1; text-align: right; font-size: 54px; line-height: 1; color: var(--red); white-space: nowrap; padding-right: 8px; }
+.screen-watch .sheet-body { flex-direction: column; row-gap: 10px; }
+.wb-picture { flex: none; height: 428px; }
+.wb-draw { display: block; width: 1188px; height: 428px; overflow: visible; }
+.wb-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 412px 404px 1fr; grid-template-rows: minmax(0, 1fr); column-gap: 14px; }
+.wb-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-left: 3px solid var(--ink); padding-left: 12px; }
+.wb-col:first-child { border-left: 0; padding-left: 0; }
+.wb-col h3 { margin: 0; font-size: 38px; line-height: 1; color: var(--red); display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; }
+.wb-fig { font-size: 30px; color: var(--ink); }
+.wb-rows { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.wb-row { display: grid; grid-template-columns: 66px 1fr auto; align-items: center; column-gap: 8px; min-width: 0; min-height: 0; }
+.wb-pic { position: relative; width: 62px; height: 62px; }
+.wb-light .wb-pic .ic { width: 52px; height: 52px; }
+.wb-light .wb-pic i { position: absolute; left: -4px; bottom: -5px; font-style: normal; font-weight: 700; font-size: 25px; line-height: 1; -webkit-text-stroke: 5px var(--paper); paint-order: stroke fill; }
+.wb-words { display: grid; min-width: 0; }
+.wb-words em { font-style: normal; font-size: 22px; line-height: 1; font-weight: 700; white-space: nowrap; }
+.wb-words b { font-size: 37px; line-height: 1; white-space: nowrap; display: flex; align-items: center; }
+.wb-words s { width: 26px; height: 22px; margin: 2px 8px 0; background: var(--red); clip-path: polygon(0 34%, 54% 34%, 54% 0, 100% 50%, 54% 100%, 54% 66%, 0 66%); }
+.wb-hands .wb-words b { font-size: 36px; }
+.wb-hands .wb-words em { font-size: 21px; white-space: normal; }
+.wb-stamp { all: unset; cursor: pointer; box-sizing: border-box; min-width: 108px; text-align: center; font-size: 29px; line-height: 1; font-weight: 700; padding: 10px 8px 7px; color: var(--paper); background: var(--red); border: 2.5px solid var(--ink); }
+.wb-stamp:hover, .wb-stamp:focus-visible { background: var(--ink); }
+.wb-stamp:disabled { cursor: default; background: none; color: var(--ink); border-style: dashed; font-size: 19px; width: 108px; padding: 6px 4px; }
+.wb-hands .wb-stamp { background: var(--ink); min-width: 128px; font-size: 26px; }
+.wb-hands .wb-stamp:hover { background: var(--red); }
+.wb-hands .wb-stamp::after { content: ""; display: inline-block; margin-left: 8px; border: 8px solid transparent; border-left: 12px solid #f0b040; border-right: 0; }
+.wb-row.away .wb-pic .ic { filter: grayscale(1) contrast(0.35) brightness(1.32); }
+.wb-row.away .wb-words, .wb-row.down .wb-words { grid-column: 2 / 4; }
+.wb-row.unfed em, .wb-row.down em { color: var(--red); }
+.wb-orders .wb-rows { grid-template-rows: repeat(3, minmax(0, 1fr)) auto; }
+.wb-orders .wb-row { grid-template-columns: 46px 1fr; column-gap: 10px; }
+.obox { display: block; width: 44px; height: 44px; }
+.wb-order { font-size: 27px; line-height: 1; }
+.wb-row.failed .wb-order { color: var(--red); }
+.wb-bare { margin: 0; align-self: center; font-size: 28px; line-height: 1.05; font-weight: 700; }
+.wb-reward { margin: 0 0 2px; font-size: 25px; line-height: 1; font-weight: 700; color: var(--paper); background: #2f7d48; padding: 5px 8px 3px; text-align: center; white-space: nowrap; }
+.oboxes { display: grid; row-gap: 1px; justify-items: center; }
+.obox-word { font-style: normal; font-size: 17px; line-height: 0.9; font-weight: 700; }
+.obox-row { display: flex; column-gap: 3px; }
+.oboxes .obox { width: 24px; height: 24px; }
+.goal:has(.oboxes:not([style*="none"])) .slip-body { grid-template-columns: 40px 1fr 80px; column-gap: 4px; }

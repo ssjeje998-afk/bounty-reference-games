@@ -1,0 +1,9 @@
+/* The E prompt, the making ring and the priced choice. */
+.use { position: absolute; left: 0; top: 0; display: flex; align-items: center; column-gap: 7px; white-space: nowrap; }
+.use-key { --hold: 0; display: grid; place-items: center; width: 32px; height: 32px; font-size: 21px; color: var(--ink); border: 2.5px solid var(--ink); border-radius: 50%; background: conic-gradient(var(--amber) calc(var(--hold) * 360deg), var(--paper) 0); box-sizing: border-box; }
+.use-word { font-size: 22px; font-weight: 700; color: #fbf0cf; -webkit-text-stroke: 4.5px var(--ink); paint-order: stroke fill; }
+.choice { right: 14px; bottom: 12px; width: 322px; height: 114px; transform-origin: 100% 100%; }
+.choice .slip-body { padding: 7px 12px; }
+.choice-title { font-size: 24px; color: var(--red); display: block; line-height: 1.1; margin-bottom: 4px; white-space: nowrap; }
+.choice-side { display: flex; align-items: center; column-gap: 8px; font-size: 18px; line-height: 1; min-height: 34px; font-weight: 700; }
+.choice-key { display: grid; place-items: center; flex: none; width: 26px; height: 26px; background: var(--ink); color: var(--paper); font-size: 18px; }

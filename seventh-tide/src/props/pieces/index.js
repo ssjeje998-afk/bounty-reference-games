@@ -1,0 +1,31 @@
+// Every piece Ansa can build, by name.
+import { buildBell } from './bell.js';
+import { buildAwning } from './awning.js';
+import { buildChest } from './chest.js';
+import { buildCrabpot } from './crabpot.js';
+import { buildGate } from './gate.js';
+import { buildHorn } from './horn.js';
+import { buildSaltrack } from './saltrack.js';
+import { buildStormrod } from './stormrod.js';
+import { buildWeir } from './weir.js';
+import { buildStove } from './stove.js';
+import { buildWatchtower } from './watchtower.js';
+import { buildLampline } from './lampline.js';
+import { buildBreakwater } from './breakwater.js';
+import { buildGarden } from './garden.js';
+import { buildMooring } from './mooring.js';
+import { buildBench } from './bench.js';
+import { buildBrazier } from './brazier.js';
+import { buildBunk } from './bunk.js';
+import { buildDeck } from './deck.js';
+import { buildEeltrap } from './eeltrap.js';
+import { buildKite } from './kite.js';
+import { buildLadder } from './ladder.js';
+import { buildLamppost } from './lamppost.js';
+import { buildNetfence } from './netfence.js';
+import { buildRoof } from './roof.js';
+import { buildSmokerack } from './smokerack.js';
+import { buildSpikes } from './spikes.js';
+import { buildWall } from './wall.js';
+
+export const PIECE_MODELS = { deck: buildDeck, ladder: buildLadder, wall: buildWall, roof: buildRoof, lamppost: buildLamppost, brazier: buildBrazier, smokerack: buildSmokerack, bench: buildBench, bunk: buildBunk, bell: buildBell, netfence: buildNetfence, spikes: buildSpikes, eeltrap: buildEeltrap, kite: buildKite, awning: buildAwning, chest: buildChest, crabpot: buildCrabpot, gate: buildGate, horn: buildHorn, saltrack: buildSaltrack, stormrod: buildStormrod, weir: buildWeir, stove: buildStove, watchtower: buildWatchtower, lampline: buildLampline, breakwater: buildBreakwater, garden: buildGarden, punt: buildMooring };

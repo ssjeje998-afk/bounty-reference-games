@@ -1,0 +1,14 @@
+/* Bottom centre: the held tool and the belt. */
+.belt { left: 50%; bottom: 10px; width: 560px; height: 66px; margin-left: -280px; transform-origin: 50% 100%; }
+.belt .slip-body { display: grid; grid-template-columns: 112px 1fr; height: 66px; align-items: center; padding: 0 10px 0 8px; }
+.held { display: grid; grid-template-rows: 41px 18px; justify-items: center; border-right: 2px solid var(--ink); margin-right: 8px; height: 60px; }
+.held-pic { width: 41px; height: 41px; }
+.held-word { font-size: 17px; line-height: 17px; white-space: nowrap; }
+.belt-row { display: grid; grid-template-columns: repeat(8, 1fr); column-gap: 2px; }
+.belt-slot { position: relative; height: 54px; }
+.belt-pic { position: absolute; left: 8px; top: 6px; width: 37px; height: 37px; transition: transform 0.12s; }
+.belt-num { position: absolute; right: -1px; bottom: -1px; font-size: 23px; line-height: 1; -webkit-text-stroke: 4px var(--paper); paint-order: stroke fill; }
+.belt-key { position: absolute; left: 0; top: 1px; font-size: 17px; line-height: 1; color: var(--ink); font-weight: 700; -webkit-text-stroke: 3px var(--paper); paint-order: stroke fill; }
+.belt-slot.empty .belt-key { opacity: 0.6; }
+.belt-slot.empty::before { content: ""; position: absolute; left: 12px; top: 18px; width: 24px; height: 14px; border-bottom: 2px dotted #b7a67c; }
+.belt-slot.bump .belt-pic { transform: scale(1.2); }

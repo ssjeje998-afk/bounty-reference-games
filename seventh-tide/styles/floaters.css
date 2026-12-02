@@ -1,0 +1,15 @@
+/* Words that rise off what happened: the figure large, what kind of blow it was small under it. */
+.floater { position: absolute; left: 0; top: 0; display: grid; justify-items: center; white-space: nowrap; color: #fbf0cf; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
+.floater b { font-size: 25px; line-height: 1; letter-spacing: 0.01em; }
+.floater small { font-size: 18px; line-height: 1; font-weight: 700; -webkit-text-stroke-width: 4px; }
+.floater small:empty { display: none; }
+.f-pick { color: #f7d98a; }
+.f-hit b { font-size: 36px; }
+.f-crit { color: #ffcf5e; }
+.f-crit b { font-size: 46px; }
+.f-hurt { color: #ffd9cd; -webkit-text-stroke-color: var(--red); }
+.f-hurt b { font-size: 32px; }
+.f-good { color: #cfe8d2; }
+.f-dull { color: #cfd4dc; }
+.f-cost { color: #fbf0cf; }
+.f-cost b { font-size: 24px; }

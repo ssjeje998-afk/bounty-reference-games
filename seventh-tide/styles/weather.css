@@ -1,0 +1,12 @@
+/* Top right: the weather and the goal. */
+.weather { right: 14px; top: 12px; width: 296px; height: 88px; transform-origin: 100% 0; }
+.weather .slip-body { display: grid; grid-template-columns: 74px 1fr; column-gap: 10px; align-items: center; padding: 6px 12px 6px 8px; height: 76px; }
+.weather-now { display: grid; justify-items: center; border-right: 2px solid var(--ink); }
+.weather-pic { width: 46px; height: 46px; }
+.weather-name { font-size: 17px; line-height: 1; }
+.weather-words { display: flex; flex-direction: column; overflow: hidden; }
+.weather-next { font-size: 25px; line-height: 1.05; white-space: nowrap; }
+.weather-does { font-size: 18px; line-height: 1.04; font-weight: 700; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.goal { right: 14px; top: calc(12px + 92px * var(--hs)); width: 296px; height: 54px; transform-origin: 100% 0; }
+.goal .slip-body { display: grid; grid-template-columns: 42px 1fr; align-items: center; padding: 5px 10px; height: 44px; }
+.goal-line { font-size: 18px; line-height: 1.05; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

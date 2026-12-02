@@ -1,0 +1,32 @@
+/* The bestiary plates. */
+.sheet-bestiary .slip-body { padding: 14px 24px 16px; }
+.screen-bestiary .sheet-title { font-size: 84px; line-height: 0.9; flex: none; letter-spacing: 0.04em; }
+.beast-count { flex: 1; font-size: 52px; line-height: 1; color: var(--red); text-align: center; white-space: nowrap; }
+.screen-bestiary .sheet-head { margin-bottom: 10px; padding-bottom: 6px; }
+.screen-bestiary .sheet-body { column-gap: 18px; }
+.plates { width: 800px; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 7px; }
+.plate { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: minmax(0, 1fr) 46px; border: 3px solid var(--ink); background: #e4d3a6; min-height: 0; min-width: 0; }
+.plate-art { position: relative; display: grid; place-items: center; min-height: 0; overflow: hidden; background: #d8c48f repeating-linear-gradient(0deg, transparent 0 7px, rgba(24, 35, 63, 0.09) 7px 9px); }
+.plate-art .ic { width: 104px; height: 104px; }
+.plate.cut .plate-art img, .plate.cut .plate-art canvas, .beast-art.cut img, .beast-art.cut canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; background: linear-gradient(#3b5f99, #8f94a4 55%, #efc08b); }
+.plate-name { display: grid; place-items: center; font-size: 34px; line-height: 1.2; padding-bottom: 4px; background: var(--paper); border-top: 3px solid var(--ink); white-space: nowrap; letter-spacing: -0.01em; }
+.plate.on { border-color: var(--red); box-shadow: 0 0 0 3px var(--red); }
+.plate.on .plate-name { background: var(--red); color: var(--paper); border-top-color: var(--red); }
+.plate.unmet .plate-art { background: #d3c08c; }
+.plate.unmet .plate-art > * { filter: brightness(0); opacity: 0.82; }
+.plate.unmet.cut .plate-art > * { filter: brightness(0.12) contrast(0.6); opacity: 0.9; }
+.plate-undertow .plate-name { font-size: 30px; letter-spacing: -0.04em; }
+.beast { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.beast-art { position: relative; display: grid; place-items: center; width: 100%; height: 204px; flex: none; border: 3px solid var(--ink); box-sizing: border-box; background: #d8c48f repeating-linear-gradient(0deg, transparent 0 7px, rgba(24, 35, 63, 0.09) 7px 9px); overflow: hidden; }
+.beast-art .ic { width: 200px; height: 200px; }
+.beast-art.shadow > * { filter: brightness(0); opacity: 0.82; }
+.beast h3 { margin: 4px 0 2px; font-size: 50px; line-height: 1.02; color: var(--red); white-space: nowrap; }
+.beast p { margin: 0 0 7px; font-size: 25px; line-height: 1.08; font-weight: 700; }
+.beast-answer { border-top: 3px solid var(--ink); padding-top: 5px; }
+.beast-answer b { font-size: 21px; letter-spacing: 0.05em; color: var(--red); margin-right: 10px; }
+.habits { margin-top: auto; border-top: 3px solid var(--ink); padding-top: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; }
+.habit { display: grid; white-space: nowrap; }
+.habit b { font-size: 34px; line-height: 1; }
+.habit span { font-size: 19px; line-height: 1.05; font-weight: 700; }
+
+.beast-art.cut img, .beast-art.cut canvas { object-fit: cover; }

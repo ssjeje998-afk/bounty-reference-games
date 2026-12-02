@@ -1,0 +1,67 @@
+:root {
+  --parchment: #f5ebd6;
+  --parchment-glass: rgba(245, 235, 214, 0.94);
+  --parchment-deep: #e7d4b1;
+  --espresso: #1f150f;
+  --espresso-border: #231811;
+  --copper: #c9853b;
+  --copper-bright: #e09f52;
+  --terracotta: #c96d44;
+  --ochre: #7c4128;
+  --turquoise: #2ec4b6;
+  --steam-cyan: #6df2e3;
+  --amber: #ffba49;
+  --crimson: #d9483b;
+  --palm: #4a8c56;
+  --indigo: #131b36;
+  --shadow-hard: 0 4px 0 rgba(0, 0, 0, 0.78), 0 10px 22px rgba(0, 0, 0, 0.32);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--indigo);
+  color: var(--espresso);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#sunwell-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+#hud-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.parchment-card {
+  background: var(--parchment-glass);
+  border: 2px solid var(--espresso-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-hard);
+  color: var(--espresso);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}

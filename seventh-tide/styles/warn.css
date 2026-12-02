@@ -1,0 +1,29 @@
+/* The warning line, centred under the scroll and never wider than it. */
+.warn { position: absolute; left: 50%; top: calc(124px * var(--hs)); width: 480px; margin-left: -240px; text-align: center; transform: scale(var(--hs)); transform-origin: 50% 0; }
+.warn-text { display: inline-block; padding: 3px 12px 2px; font-size: 20px; line-height: 1.15; white-space: nowrap; color: #fff3dc; background: var(--red); border: 2px solid var(--ink); letter-spacing: 0; }
+.warn.news .warn-text { color: var(--ink); background: var(--paper); }
+
+/* The undertow's slip, hung under the scroll between two rods; the warning line gives way to it. */
+.boss { left: 50%; top: calc(14px + 112px * var(--hs)); width: 540px; height: 76px; margin-left: -270px; transform: scale(var(--hs)); transform-origin: 50% 0; }
+.boss::before { content: ""; position: absolute; inset: -2px -4px; border: solid #5f3d26; border-width: 0 8px; box-shadow: -1.8px 0 0 var(--ink), 1.8px 0 0 var(--ink); pointer-events: none; }
+.boss .slip-body { padding: 5px 18px 0; }
+.boss-row { display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; line-height: 1; height: 33px; }
+.boss-name { font-size: 33px; letter-spacing: -0.01em; }
+.boss-phase i { font-style: normal; color: var(--red); margin-right: 5px; }
+.boss-life { position: relative; height: 18px; border: 2.5px solid var(--ink); background: #d4c298; box-sizing: border-box; overflow: hidden; }
+.boss-life i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--k, 1)); }
+.boss-lost { background: #f0c08a; }
+.boss-now { background: var(--red); }
+.boss-life s { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--ink); }
+.boss-life s::before, .boss-life s::after { content: ""; position: absolute; left: -5px; border: 6.5px solid transparent; }
+.boss-life s::before { top: 0; border-top-color: var(--ink); }
+.boss-life s::after { bottom: 0; border-bottom-color: var(--ink); }
+.boss-poise { position: relative; height: 10px; margin-top: 3px; border: 2px solid var(--ink); background: #d4c298; box-sizing: border-box; overflow: hidden; }
+.boss-poise i { position: absolute; inset: 0; background: #e9a326; transform-origin: 0 50%; transform: scaleX(var(--k, 0)); }
+.boss-poise b { display: none; position: relative; text-align: center; font-size: 22px; line-height: 23px; color: #fff6e2; }
+.boss.reeling { height: 92px; }
+.boss.reeling .boss-poise { height: 27px; background: #2f7d48; }
+.boss.reeling .boss-poise i { display: none; }
+.boss.reeling .boss-poise b { display: block; }
+.hud:has(.boss:not(.off):not([style*="none"])) .warn { top: calc(14px + 206px * var(--hs)); }
+.hud:has(.boss.reeling:not(.off):not([style*="none"])) .warn { top: calc(14px + 222px * var(--hs)); }

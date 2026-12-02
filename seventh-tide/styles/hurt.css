@@ -1,0 +1,13 @@
+/* Ink on the corners when hurt, frost in them when cold. */
+.hurt, .frost { position: absolute; inset: 0; opacity: 0; }
+.blot, .fern { position: absolute; }
+.blot { width: 30%; height: 44%; fill: #b5301f; }
+.blot0 { left: 0; top: 0; }
+.blot1 { right: 0; top: 0; transform: scaleX(-1); }
+.blot2 { left: 0; bottom: 0; transform: scaleY(-1); }
+.blot3 { right: 0; bottom: 0; transform: scale(-1, -1); }
+.fern { width: 25%; height: 34%; fill: none; stroke: #e7f1f6; stroke-width: 4; stroke-linecap: round; opacity: 0.85; }
+.fern0 { left: 0; top: 0; }
+.fern1 { right: 0; top: 0; transform: scaleX(-1); }
+.fern2 { left: 0; bottom: 0; transform: scaleY(-1); }
+.fern3 { right: 0; bottom: 0; transform: scale(-1, -1); }

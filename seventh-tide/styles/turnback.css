@@ -1,0 +1,9 @@
+/* The moment to turn back. */
+.turnback { left: 50%; bottom: calc(10px + 68px * var(--hs)); width: max-content; min-width: 300px; height: 54px; transform-origin: 50% 100%; text-align: center; }
+.hud .turnback { transform: translateX(-50%) scale(var(--hs)); }
+.turnback .slip-body { padding: 3px 22px; }
+.turn-head { display: block; font-size: 26px; line-height: 1; white-space: nowrap; }
+.turn-why { display: block; font-size: 19px; line-height: 1.1; font-weight: 700; white-space: nowrap; }
+.turnback.late .slip-sheet { fill: var(--red); }
+.turnback.late { color: var(--paper); }
+.turnback.late .turn-head { font-size: 23px; line-height: 1.25; }

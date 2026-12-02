@@ -1,0 +1,4 @@
+/* What the tool just taken up does, over the belt. */
+.tool-prompt { position: absolute; left: 50%; bottom: calc(10px + 74px * var(--hs)); width: 700px; margin-left: -350px; display: flex; justify-content: center; column-gap: 14px; white-space: nowrap; transform: scale(var(--hs)); transform-origin: 50% 100%; font-size: 22px; font-weight: 700; color: #fbf0cf; -webkit-text-stroke: 4.5px var(--ink); paint-order: stroke fill; }
+.tool-prompt span { color: #f6c25a; }
+.hud:has(.turnback:not([style*="none"]):not(.off)) .tool-prompt { bottom: calc(10px + 126px * var(--hs)); }

@@ -1,0 +1,9 @@
+/* Top centre: the tide scroll. */
+.tide-scroll { position: absolute; left: 50%; top: 10px; width: 500px; height: 108px; margin-left: -250px; transform-origin: 50% 0; font-family: var(--face); }
+.tide-scroll svg { display: block; overflow: visible; }
+.ts-row { position: absolute; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; line-height: 1; }
+.ts-row1 { top: 53px; }
+.ts-row2 { top: 80px; }
+.ts-high, .ts-in { font-size: 26px; }
+.ts-deckm, .ts-dry { font-size: 23px; }
+.ts-row .bad { color: var(--red); }

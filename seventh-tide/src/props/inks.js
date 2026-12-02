@@ -1,0 +1,3 @@
+// Inks for everything built or found on the flats.
+export const WOOD = ['#8d6a48', '#7c5a3c', '#9a7650', '#6b4c34'];
+export const PROP = { post: '#5d4531', postWet: '#3b3340', thatch: '#c9a458', thatchLow: '#9a7436', reed: '#b7ab62', reedTie: '#7b5a34', rope: '#c9ab74', iron: '#4d566b', clay: '#b0684a', clayDark: '#7f4435', cloth: '#cf4327', net: '#d8c79a', float: '#d9822b', bronze: '#b98b3e', shell: '#e6d6b8', bone: '#eadfc4', glass: '#7fc4bd', weed: '#4f6b4a', quilt: '#3d5f8c', stone: '#8f93a0', stoneDark: '#6a7084', hull: '#5a463c', hullDark: '#3f343a', mussel: '#2d3350', snow: '#f2f4ee' };

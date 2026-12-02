@@ -1,0 +1,18 @@
+/* How to play. */
+.sheet-help .slip-body { padding-top: 14px; padding-bottom: 12px; }
+.screen-help .sheet-head { margin-bottom: 8px; padding-bottom: 4px; }
+.screen-help .sheet-body { display: grid; grid-template-rows: auto auto 1fr; row-gap: 8px; }
+.help-top { display: grid; grid-template-columns: 480px 1fr; column-gap: 24px; align-items: start; }
+.tide-rule { width: 480px; display: block; }
+.ctl { display: grid; grid-template-columns: auto 1fr auto 1fr; column-gap: 9px; row-gap: 0; font-size: 18px; align-items: baseline; }
+.ctl b { color: var(--red); white-space: nowrap; }
+.ctl span { line-height: 1.05; font-weight: 700; }
+.kits { display: grid; grid-template-columns: 1.2fr 1fr 1.15fr 1fr; column-gap: 16px; border-top: 3px solid var(--ink); padding-top: 6px; }
+.kit { display: grid; grid-template-columns: 62px 1fr; column-gap: 8px; align-items: center; font-size: 19px; line-height: 1.08; font-weight: 700; }
+.kit .ic { width: 62px; height: 62px; }
+.kit b { color: var(--red); font-size: 22px; }
+.foes { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: 1fr 1fr; gap: 4px 8px; height: 100%; border-top: 3px solid var(--ink); padding-top: 6px; }
+.foe { display: grid; grid-template-rows: 88px auto 1fr; justify-items: center; text-align: center; }
+.foe-pic { width: 86px; height: 86px; }
+.foe b { font-size: 24px; line-height: 1; white-space: nowrap; letter-spacing: -0.01em; }
+.foe-answer { font-size: 18px; line-height: 1.05; font-weight: 700; color: var(--red); }

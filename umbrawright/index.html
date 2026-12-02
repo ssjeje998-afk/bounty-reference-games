@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UMBRAWRIGHT: a 3D survival game. The night creatures live in shadow, and everything you build casts one. Gather wood, flint, fiber and food by day; at night only firelit ground is safe, and the same wood is your fuel, your walls and your tools.">
+<link rel="icon" href="data:,">
+<title>UMBRAWRIGHT: they live in shadow, and everything you build casts one — a survival game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0c1f; }
+  body { display: flex; align-items: center; justify-content: center; }
+  /* Two layers: the world in WebGL underneath, the chalk-and-wood HUD on a 2D canvas over it. */
+  #frame { position: relative; line-height: 0; width: min(100vw, 160vh); aspect-ratio: 1280 / 800; }
+  #world3d, #hud { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="frame">
+<canvas id="world3d" width="1280" height="800" aria-hidden="true"></canvas>
+<canvas id="hud" width="1280" height="800" aria-label="UMBRAWRIGHT, a survival game. W A S D walk. Hold E to chop, pick, fish, knock flint, cook and hang food. F lights and feeds the fire. C opens crafting, number keys craft or pick a belt slot. R turns a piece and Space stands it up or thrusts the spear. Q eats. B burns what you built for light. P pauses, M mutes."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<noscript>UMBRAWRIGHT needs JavaScript: the world is rendered in WebGL and the HUD on a canvas by the modules under src/.</noscript>
+<script type="module" src="./src/main.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d41aaa1e644e425f8bb5d42c3ae45e4f","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

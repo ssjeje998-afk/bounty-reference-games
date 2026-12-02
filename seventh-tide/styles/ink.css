@@ -1,0 +1,16 @@
+/* The inks and the lettering every slip and screen is printed with. */
+:root {
+  --paper: #efe3c4;
+  --paper-warm: #e6d3a8;
+  --ink: #18233f;
+  --ink-soft: #4a4f5e;
+  --red: #c8402a;
+  --amber: #d9922a;
+  --blue: #3f6f96;
+  --face: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2a4a; }
+.hud, .screens { font-family: var(--face); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.hud b, .screens b { font-weight: 700; }
+.ic { display: block; width: 100%; height: 100%; overflow: visible; }
+.off { display: none !important; }

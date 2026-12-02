@@ -1,0 +1,3 @@
+/* The first day's line of keys. */
+.key-hints { position: absolute; left: 16px; bottom: 12px; display: flex; flex-wrap: wrap; width: 330px; column-gap: 14px; transform-origin: 0 100%; color: var(--paper); font-size: 18px; font-weight: 700; -webkit-text-stroke: 4px rgba(24, 35, 63, 0.92); paint-order: stroke fill; white-space: nowrap; }
+.key-hints b { color: #f6c25a; margin-right: 5px; }

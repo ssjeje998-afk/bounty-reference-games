@@ -1,0 +1,7 @@
+/* The punt's slip, only when aboard. */
+.punt { left: 14px; top: calc(12px + 182px * var(--hs)); width: 262px; height: 92px; transform-origin: 0 0; transform: scale(var(--hs)); }
+.punt .slip-body { display: grid; grid-template-columns: 54px 1fr; column-gap: 6px; align-items: center; padding: 7px 10px 5px 8px; }
+.punt-pic { width: 54px; height: 54px; }
+.punt-words { display: grid; grid-template-columns: auto auto; justify-content: space-between; row-gap: 2px; white-space: nowrap; }
+.punt-hull, .punt-hold { font-size: 19px; line-height: 1; letter-spacing: -0.01em; }
+.punt-under, .punt-when { grid-column: 1 / 3; font-size: 20px; line-height: 1.1; }

@@ -1,0 +1,10 @@
+/* Paper slips: a hand-cut sheet, an indigo keyline, a faint grain. */
+.slip { position: absolute; isolation: isolate; }
+.slip-paper { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; }
+.slip-sheet { fill: var(--paper); }
+.slip-edge { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+.slip::after { content: ""; position: absolute; inset: 2px; background: var(--grain); mix-blend-mode: multiply; opacity: 0.8; pointer-events: none; z-index: -1; }
+.slip-body { position: relative; }
+.tone-ink .slip-sheet { fill: var(--ink); }
+.tone-ink .slip-edge { stroke: var(--paper); }
+.seal { display: block; font-family: var(--face); }

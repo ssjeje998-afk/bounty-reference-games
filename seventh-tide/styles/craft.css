@@ -1,0 +1,46 @@
+/* The Almanac. */
+.sheet-craft .slip-body { padding-top: 14px; padding-bottom: 14px; }
+.screen-craft .sheet-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 2px; }
+.screen-craft .sheet-body { flex-direction: column; row-gap: 10px; }
+.counts { display: flex; justify-content: space-between; align-items: baseline; border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); padding: 2px 4px 4px; font-size: 40px; line-height: 1; font-weight: 700; white-space: nowrap; }
+.counts b { font-size: 56px; color: var(--red); }
+.alm-row { flex: 1; min-height: 0; display: flex; column-gap: 18px; }
+.dangers { width: 286px; align-self: flex-start; overflow-y: auto; overflow-x: hidden; border-right: 3px solid var(--ink); padding-right: 10px; scrollbar-width: thin; scrollbar-color: var(--red) #d8c79c; }
+.danger { all: unset; box-sizing: border-box; width: 100%; height: 43px; cursor: pointer; display: grid; grid-template-columns: 44px 1fr 34px; align-items: center; column-gap: 10px; padding: 0 6px; }
+.danger-pic { width: 39px; height: 39px; }
+.danger b { font-size: 26px; white-space: nowrap; }
+.danger i { font-style: normal; font-weight: 700; font-size: 22px; background: var(--red); color: var(--paper); width: 28px; height: 28px; display: grid; place-items: center; }
+.danger i:empty { display: none; }
+.danger.none i { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.danger.on { background: var(--ink); color: var(--paper); }
+.danger.on .danger-pic { background: var(--paper); }
+.alm { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.alm-head { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 16px; padding-bottom: 8px; }
+.alm-art { position: relative; display: block; width: 92px; height: 88px; }
+.alm-art.cut { width: 188px; height: 100px; border: 3px solid var(--ink); box-sizing: border-box; overflow: hidden; background: linear-gradient(#3b5f99, #8f94a4 55%, #efc08b); }
+.alm-art canvas, .alm-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.alm-words { min-width: 0; }
+.alm-head h3 { margin: 0; font-size: 52px; line-height: 1; color: var(--red); white-space: nowrap; }
+.alm-head p { margin: 2px 0 0; font-size: 24px; line-height: 1.08; font-weight: 700; }
+.pager { align-self: start; display: flex; align-items: center; column-gap: 8px; font-size: 25px; white-space: nowrap; padding-top: 8px; }
+.pager-b { all: unset; cursor: pointer; background: var(--ink); color: var(--paper); font-size: 22px; padding: 4px 12px; }
+.pager-b:hover { background: var(--red); }
+.pages { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); row-gap: 2px; }
+.page { position: relative; display: grid; grid-template-columns: 124px 1fr 138px; align-items: center; column-gap: 18px; border-top: 2px solid var(--ink); }
+.page-pic { width: 116px; height: 116px; }
+.page-words { display: grid; row-gap: 1px; min-width: 0; }
+.page-name { font-size: 42px; line-height: 1; white-space: nowrap; }
+.page-cost { display: flex; column-gap: 18px; white-space: nowrap; }
+.page-cost i { font-style: normal; display: flex; align-items: center; column-gap: 5px; font-size: 35px; line-height: 1; }
+.page-cost .ic { width: 42px; height: 42px; }
+.page-cost .short { color: var(--red); }
+.page-answers { font-weight: 700; line-height: 1.15; color: var(--red); white-space: nowrap; }
+.page-other { color: var(--ink); line-height: 1.25; white-space: nowrap; }
+.page-lack { font-size: 23px; line-height: 1.08; font-weight: 700; color: var(--red); text-align: center; text-wrap: balance; }
+.page-make { all: unset; cursor: pointer; background: var(--ink); color: var(--paper); font-size: 32px; font-weight: 700; text-align: center; padding: 12px 6px; box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 5px var(--paper); }
+.page-make:disabled { background: none; color: var(--ink-soft); box-shadow: none; border: 2px dashed var(--ink-soft); font-size: 20px; cursor: default; line-height: 1.1; }
+.page-make:not(:disabled):hover { background: var(--ink); box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 5px var(--paper); }
+
+/* Has it, or lacks it. */
+.page-cost .tick { font-style: normal; color: #2f7a4a; font-weight: 700; margin-left: 2px; }
+.page-cost .lack { font-style: normal; color: var(--red); font-size: 0.72em; margin-left: 5px; }

@@ -1,0 +1,11 @@
+/* The almanac's sheets, gathered in the order they are pulled. */
+@import url("ink.css"); @import url("slip.css"); @import url("hud.css"); @import url("vitals.css"); @import url("tide.css");
+@import url("weather.css"); @import url("belt.css"); @import url("tags.css"); @import url("floaters.css"); @import url("prompt.css");
+@import url("turnback.css"); @import url("build.css"); @import url("hurt.css"); @import url("warn.css"); @import url("keys.css"); @import url("screens.css"); @import url("title.css");
+@import url("help.css"); @import url("craft.css"); @import url("chart.css"); @import url("dawn.css"); @import url("end.css"); @import url("pause.css"); @import url("wear.css"); @import url("bestiary.css"); @import url("toolprompt.css"); @import url("punt.css"); @import url("chartKey.css"); @import url("watch.css");
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: #ece0c3; }
+#world { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#wait { position: fixed; inset: 0; margin: auto; width: max-content; height: 1.2em; font: 700 34px 'Palatino Linotype', 'Book Antiqua', Georgia, serif; color: #18233f; }
+#page { position: fixed; inset: 0; pointer-events: none; }
+#page .screens > *, #page .buildbar { pointer-events: auto; }

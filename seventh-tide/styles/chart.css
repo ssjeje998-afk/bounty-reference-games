@@ -1,0 +1,39 @@
+/* The chart of the flats. */
+.screen-map .sheet .slip-body { padding-bottom: 14px; }
+.chart-col { width: 760px; display: flex; flex-direction: column; }
+.chart { position: relative; width: 760px; height: 528px; border: 3px solid var(--ink); box-sizing: border-box; overflow: hidden; }
+.chart-ink, .marks, .way-wrap { position: absolute; left: 0; top: -129px; width: 754px; height: 754px; }
+.way { width: 100%; height: 100%; fill: none; display: block; }
+.compass { position: absolute; left: 14px; bottom: 12px; width: 84px; height: 84px; }
+.mark { all: unset; cursor: pointer; position: absolute; display: flex; align-items: center; column-gap: 6px; transform: translate(-9px, -50%); white-space: nowrap; }
+.mark.left { flex-direction: row-reverse; transform: translate(calc(-100% + 9px), -50%); }
+.mark i { width: 13px; height: 13px; background: var(--ink); border: 2.5px solid var(--paper); box-shadow: 0 0 0 2px var(--ink); }
+.mark b { font-size: 24px; color: var(--ink); -webkit-text-stroke: 5px rgba(243, 231, 200, 0.95); paint-order: stroke fill; }
+.mark.on i { background: var(--red); transform: scale(1.35); }
+.mark.on b { color: var(--red); font-size: 29px; }
+.mark.under:not(.on) b { color: #e8eef0; -webkit-text-stroke-color: rgba(24, 35, 63, 0.9); }
+.mark.lit i { background: #e9a93a; }
+.mark-hollin b { transform: translate(14px, -20px); }
+.me { position: absolute; width: 38px; height: 38px; }
+.me svg { display: block; width: 100%; height: 100%; }
+.chart-foot { display: grid; grid-template-columns: 1fr 260px; align-items: center; column-gap: 18px; height: 72px; }
+.hours { display: grid; grid-template-columns: 124px 1fr; align-items: center; column-gap: 12px; }
+.hours-now { font-size: 48px; line-height: 1; }
+.hours-in, .set-range { appearance: none; width: 100%; height: 8px; background: var(--ink); outline: none; margin: 0; }
+.hours-in::-webkit-slider-thumb, .set-range::-webkit-slider-thumb { appearance: none; width: 22px; height: 32px; background: var(--red); border: 3px solid var(--ink); }
+.chart-level { font-size: 48px; line-height: 1; text-align: right; white-space: nowrap; }
+.note-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.note h3 { margin: 0 0 8px; font-size: 46px; line-height: 1; color: var(--red); }
+.note p { margin: 0 0 6px; font-size: 24px; line-height: 1.15; font-weight: 700; }
+.note p b { font-size: 18px; letter-spacing: 0.06em; color: var(--red); }
+.note-fig { display: flex; align-items: baseline; column-gap: 12px; border-top: 2px solid var(--ink); padding-top: 6px; margin-top: 10px; }
+.note-fig b { font-size: 58px; line-height: 1; min-width: 148px; }
+.note-fig span { font-size: 24px; font-weight: 700; line-height: 1; }
+.note-verdict { margin-top: 18px; background: var(--ink); color: var(--paper); font-size: 30px; font-weight: 700; text-align: center; padding: 12px 2px; white-space: nowrap; }
+.note-verdict.bad { background: var(--red); }
+.chart-key { margin-top: auto; font-size: 22px; font-weight: 700; display: grid; grid-template-columns: 28px 1fr 28px 1fr; gap: 8px 10px; align-items: center; padding-bottom: 12px; }
+.chart-key i { width: 26px; height: 22px; border: 2px solid var(--ink); box-sizing: border-box; }
+.k1 { background: #dec48e; }
+.k2 { background: #96babe; }
+.k3 { background: #3f6f96; }
+.k4 { background: repeating-linear-gradient(135deg, #c8402a 0 4px, #e2be96 4px 8px); }

@@ -1,0 +1,4 @@
+/* The play HUD: where each part hugs the edge of the print. */
+.hud { position: absolute; inset: 0; overflow: hidden; pointer-events: none; --hs: 1; user-select: none; }
+.hud .vitals, .hud .tide-scroll, .hud .weather, .hud .goal, .hud .belt, .hud .key-hints, .hud .choice, .hud .turnback, .hud .buildbar { transform: scale(var(--hs)); }
+.hud .bad { color: var(--red); }

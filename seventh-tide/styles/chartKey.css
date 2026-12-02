@@ -1,0 +1,9 @@
+/* The chart's key and the figures beside it that speak of the punt. */
+.chart-ink, .marks, .way-wrap { top: -129px; }
+.k5 { background: #76a3ba repeating-linear-gradient(0deg, transparent 0 6px, #e2ecea 6px 8px); }
+.boat { position: absolute; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+.note-fig.road b { color: #2c628c; }
+.note-fig.dim b { color: var(--ink-soft); font-size: 36px; white-space: nowrap; }
+.note-fig.bad b, .note-fig.bad span { color: var(--red); }
+.note-fig b { flex: none; }
+.note-fig span { flex: 1; min-width: 0; line-height: 1.05; }
