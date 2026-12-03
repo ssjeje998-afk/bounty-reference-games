@@ -1,0 +1,42 @@
+/* Chimneypot base: fonts, the rem scale (1rem = 10px at the 768x480 design size), palette, shared card parts. */
+@font-face { font-family: Fraunces; src: url(../vendor/fonts/Fraunces-var.woff2) format('woff2'); font-weight: 600 800; font-display: block; }
+@font-face { font-family: Barlow; src: url(../vendor/fonts/BarlowCondensed-500.woff2) format('woff2'); font-weight: 500; font-display: block; }
+@font-face { font-family: Barlow; src: url(../vendor/fonts/BarlowCondensed-600.woff2) format('woff2'); font-weight: 600; font-display: block; }
+@font-face { font-family: Barlow; src: url(../vendor/fonts/BarlowCondensed-700.woff2) format('woff2'); font-weight: 700; font-display: block; }
+
+:root {
+  --paper: #f7f0e1; --card: #fffaf0; --ink: #2a2723; --soft: #5b544b; --brick: #b4533c; --terra: #d8794a; --sage: #7a9a64; --leaf: #4a7a36;
+  --water: #2f86cf; --sky: #9cc6e4; --gold: #e3a73a; --shade: #6c6aa8; --ice: #8fd0ec; --soil: #8a5a34; --rule: #e4d8bf; --money: #8a5a10;
+  --serif: Fraunces, Georgia, serif; --cond: Barlow, 'Arial Narrow', sans-serif; --line: .2rem solid var(--ink); --sh: rgba(42, 39, 35, .22);
+  --lift: 0 .25rem 0 var(--sh), 0 .6rem 1.6rem rgba(42, 39, 35, .2);
+}
+html { font-size: min(calc(100vw / 76.8), calc(100vh / 48)); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--sky); }
+body { font: 600 1rem var(--cond); color: var(--ink); -webkit-font-smoothing: antialiased; user-select: none; }
+#world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#tags, #hud, #screen { position: fixed; inset: 0; pointer-events: none; }
+#tags { z-index: 1; } #hud { z-index: 2; } #screen { z-index: 3; }
+#status { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#hud *, #screen *, #tags * { box-sizing: border-box; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, h4, p { margin: 0; font-weight: inherit; }
+em, i { font-style: normal; }
+[hidden] { display: none !important; }
+
+.card { background: var(--card); border: var(--line); border-radius: .6rem; box-shadow: var(--lift); pointer-events: auto; }
+.ic { width: 1.2em; height: 1.2em; flex: none; vertical-align: -.22em; overflow: visible; }
+.lbl, .hd, kbd, .count, .meta, .due, .st, .hang, .chip { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.lbl { font-size: .85rem; }
+.hd { display: flex; align-items: center; gap: .35rem; font-size: 1.05rem; line-height: 1; letter-spacing: .1em; white-space: nowrap; }
+.hd .ic { width: 1.4rem; height: 1.4rem; }
+.hd-r { margin-left: auto; display: flex; align-items: center; gap: .25rem; font-size: .85rem; color: var(--soft); }
+.hd-r b, .meta { text-transform: none; }
+.hd-r b { color: var(--ink); font-size: 1.15rem; }
+.th { width: 2.4rem; height: 2.4rem; object-fit: contain; flex: none; }
+.empty { font-size: .95rem; color: var(--soft); padding: .4rem 0; }
+kbd { display: inline-grid; place-items: center; min-width: 1.3rem; height: 1.3rem; padding: 0 .3rem; border: .15rem solid var(--ink); border-bottom-width: .25rem;
+  border-radius: .35rem; background: var(--card); color: var(--ink); font-size: .85rem; line-height: 1; letter-spacing: 0; }
+.count { position: absolute; top: .6rem; right: .15rem; z-index: 1; background: var(--ink); color: var(--card); border-radius: .6rem; padding: .08rem .32rem; font-size: .95rem; line-height: 1; letter-spacing: 0; }
+.meta { display: flex; align-items: center; justify-content: center; gap: .15rem; font-size: .9rem; line-height: 1; letter-spacing: 0; color: var(--soft); }
+.meta .ic { width: .95rem; height: .95rem; }
+.m-bar, .bar { position: relative; height: .8rem; border: .15rem solid var(--ink); border-radius: .4rem; background: #efe5d0; overflow: hidden; }

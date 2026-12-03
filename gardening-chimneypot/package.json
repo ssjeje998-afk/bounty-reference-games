@@ -1,0 +1,10 @@
+{
+  "name": "chimneypot-garden",
+  "private": true,
+  "type": "module",
+  "description": "Chimneypot: a rooftop kitchen garden game for make.fun's best gardening game bounty",
+  "scripts": {
+    "serve": "node serve.ts",
+    "build": "node main.ts"
+  }
+}

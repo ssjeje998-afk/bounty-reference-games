@@ -1,0 +1,29 @@
+/* World-anchored labels and rising toasts over the 3D roof. Each .tag sits at its anchor; the pill floats above on a stem. */
+.tag-layer, .toast-layer { position: absolute; inset: 0; }
+.toast-layer { z-index: 3; }
+.tag { position: absolute; inset: 0; }
+.toast { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.tag > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.tag-dot { margin: -.35rem 0 0 -.35rem; width: .7rem; height: .7rem; border-radius: 50%; border: .15rem solid var(--ink); background: var(--tone); z-index: 1; }
+.tag-stem { margin-top: -.06rem; height: .12rem; background: var(--ink); transform-origin: 0 50%; }
+.tag-pill { display: flex; align-items: center; gap: .3rem; white-space: nowrap; z-index: 2;
+  padding: .12rem .5rem .12rem .15rem; background: rgba(255, 250, 240, .94); border: .14rem solid var(--ink); border-radius: 1.2rem; box-shadow: 0 .15rem 0 rgba(42, 39, 35, .25); }
+.tag .chip { display: inline-flex; align-items: center; gap: .15rem; padding: .12rem .36rem .12rem .22rem; border-radius: 1rem; background: var(--tone); color: var(--chip-ink, var(--card)); font-size: .85rem; line-height: 1; letter-spacing: .06em; }
+.tag .chip .ic { width: .9rem; height: .9rem; }
+.tag b { font: 700 1rem/1 var(--serif); }
+.tag .sub { font-size: .85rem; line-height: 1; color: var(--soft); }
+.tone-ripe { --tone: var(--gold); --chip-ink: var(--ink); } .tone-thirsty { --tone: var(--water); } .tone-shade { --tone: var(--shade); }
+.tone-frost { --tone: var(--ice); --chip-ink: var(--ink); } .tone-sown { --tone: var(--soil); } .tone-order { --tone: var(--brick); } .tone-info { --tone: var(--sage); }
+:is(.tone-shade, .tone-thirsty, .tone-sown, .tone-order) .chip .ic { background: var(--card); border-radius: 50%; padding: .05rem; }
+
+.toast > span { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .2rem; white-space: nowrap;
+  padding: .12rem .55rem .12rem .3rem; border-radius: 1rem; background: var(--card); border: .18rem solid var(--ink); font: 800 1.35rem/1 var(--serif); color: var(--tone); box-shadow: 0 .2rem 0 rgba(42, 39, 35, .3); }
+.toast .ic { width: 1.35rem; height: 1.35rem; }
+.toast.tone-water { --tone: var(--water); } .toast.tone-coin { --tone: #9a6410; } .toast.tone-grow { --tone: var(--leaf); }
+.toast:not(.driven) > span { animation: toast-rise 1.8s cubic-bezier(.2, .8, .3, 1) forwards; }
+@keyframes toast-rise {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  12% { opacity: 1; transform: translate(-50%, -150%) scale(1.08); }
+  70% { opacity: 1; transform: translate(-50%, -300%); }
+  100% { opacity: 0; transform: translate(-50%, -380%) scale(.96); }
+}

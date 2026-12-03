@@ -1,0 +1,106 @@
+/* HUD frame, chrome-light: a slim top band (title + calendar), a slim bottom strip, one card on the right.
+   The 3D roof keeps the rest. Sizes are for the 768x480 design (1rem = 10px). */
+.hud-title { position: absolute; left: .6rem; top: .5rem; width: 13.2rem; height: 4.2rem; }
+.hud-cal { position: absolute; left: 14.4rem; right: .6rem; top: .5rem; height: 4.2rem; }
+.hud-banner { position: absolute; top: 6.5rem; left: 21rem; width: 30rem; display: flex; justify-content: center; }
+.hud-left, .hud-right { position: absolute; top: 6.6rem; display: flex; flex-direction: column; gap: .4rem; }
+.hud-left { left: .6rem; width: 12rem; }
+.hud-right { right: .6rem; bottom: 7rem; width: 16rem; }
+.hud-bottom { position: absolute; left: .6rem; right: .6rem; bottom: .4rem; height: 6rem; display: flex; flex-direction: column; padding: .15rem .3rem .1rem;
+  background: var(--card); border: .12rem solid var(--ink); border-radius: .6rem; box-shadow: 0 .2rem 0 var(--sh), 0 .5rem 1.2rem rgba(42, 39, 35, .16); pointer-events: auto; }
+.hud[data-mode]:not([data-mode='play']) > * { display: none; }
+
+/* Calendar strip */
+.cal { display: flex; height: 100%; padding-right: .4rem; border-width: .12rem; }
+.cal-head { position: relative; width: 15rem; flex: none; padding: .25rem .55rem .25rem; border-right: .12rem dashed var(--rule); display: flex; flex-direction: column; justify-content: space-between; }
+.cal-season { display: flex; align-items: baseline; gap: .35rem; white-space: nowrap; }
+.cal-season b { font: 800 1.55rem/1 var(--serif); letter-spacing: -.015em; }
+.cal-season span, .cal-now, .cal-year, .cal-next { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.cal-season span { font-size: .95rem; line-height: 1; }
+.cal-season em { font-size: 1.15rem; color: var(--brick); }
+.cal-now { display: flex; align-items: center; gap: .25rem; font-size: .88rem; line-height: 1; color: var(--soft); }
+.cal-now b { color: var(--ink); } .cal-now span b { color: var(--brick); }
+.cal-now .ic { width: 1rem; height: 1rem; }
+/* Four seasons, this one lit */
+.cal-year { display: flex; gap: .15rem; font-size: .85rem; line-height: 1; letter-spacing: .02em; }
+.cal-year li { padding: .1rem .2rem; border-radius: .25rem; color: var(--soft); background: #f1e8d6; }
+.cal-year li.past { opacity: .5; } .cal-year li.on { background: var(--ink); color: var(--gold); }
+.cal-next { position: absolute; left: 0; top: calc(100% + .35rem); padding: .12rem .4rem; border: .12rem solid var(--ink); border-radius: .3rem; background: rgba(255, 250, 240, .95);
+  font-size: .85rem; line-height: 1; color: var(--soft); box-shadow: 0 .12rem 0 var(--sh); display: flex; align-items: center; gap: .2rem; }
+.cal-next b { color: var(--ink); } .cal-next .frost { color: var(--water); } .cal-next .ic { width: .95rem; height: .95rem; }
+.cal-days { position: relative; flex: 1; display: flex; padding: .2rem 0 .15rem .35rem; }
+.cal-days ol { flex: 1; display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+.cal-lane { position: absolute; left: .35rem; right: 0; top: calc(100% + .35rem); height: 1.3rem; pointer-events: none; }
+.day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: .05rem 0 .22rem; border-radius: .3rem; font-weight: 700; line-height: 1; }
+.day i { font-size: .85rem; color: var(--soft); }
+.day b { font-size: .9rem; }
+.day > .ic { width: 1.2rem; height: 1.2rem; }
+.day.past { opacity: .42; }
+.m-market { background: #f6dcd3; box-shadow: inset 0 -.25rem 0 var(--brick); }
+.m-fair { background: #f9e7bd; box-shadow: inset 0 -.25rem 0 var(--gold); }
+.m-frost { background: #dcf0f8; box-shadow: inset 0 -.25rem 0 var(--water); }
+.m-order { box-shadow: inset 0 -.25rem 0 var(--terra); }
+.m-heat { background: #fbe0cf; box-shadow: inset 0 -.25rem 0 var(--terra); }
+.day.today { background: var(--ink); margin: -.45rem -.08rem -.2rem; padding: .3rem 0 .3rem; box-shadow: 0 .15rem 0 var(--sh); z-index: 1; }
+.day.today b { color: var(--card); font-size: 1.1rem; } .day.today i { color: var(--gold); }
+.day.today > .ic { background: var(--card); border-radius: 50%; padding: .06rem; }
+.hang { position: absolute; top: 0; transform: translateX(-50%); padding: .1rem .35rem; border-radius: .3rem; border: .12rem solid var(--ink); font-size: .85rem; line-height: 1;
+  white-space: nowrap; color: var(--card); background: var(--sage); box-shadow: 0 .12rem 0 var(--sh); }
+.hang::before { content: ''; position: absolute; left: 50%; top: -.45rem; height: .33rem; border-left: .13rem solid var(--ink); }
+.hang-l { transform: translateX(-.7rem); } .hang-l::before { left: .55rem; }
+.hang-r { transform: translateX(calc(-100% + .7rem)); } .hang-r::before { left: auto; right: .55rem; }
+.t-market { background: var(--brick); } .t-fair { background: var(--gold); color: var(--ink); } .t-frost { background: var(--water); } .t-order, .t-heat { background: var(--terra); }
+
+/* Banner: a cream ribbon with brick swallowtails */
+.banner { position: relative; display: flex; align-items: center; gap: .45rem; max-width: 100%; min-width: 0; padding: .25rem .9rem .3rem .3rem; background: var(--card); border: .15rem solid var(--ink); border-radius: .55rem; box-shadow: var(--lift); }
+.banner::before, .banner::after { content: ''; position: absolute; z-index: -1; top: .7rem; bottom: -.5rem; width: 2rem; background: var(--brick); border: .15rem solid var(--ink); }
+.banner::before { left: -1.5rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 38% 50%); }
+.banner::after { right: -1.5rem; clip-path: polygon(0 0, 100% 0, 62% 50%, 100% 100%, 0 100%); }
+.banner-ic { display: none; }
+.banner { padding-left: .9rem; text-align: center; }
+.banner-tx { min-width: 0; }
+.banner h2 { font: 800 1.7rem/1.05 var(--serif); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.banner h2 em { color: var(--brick); }
+.banner p { margin-top: .1rem; font-size: .88rem; line-height: 1.1; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Bottom strip: three sections side by side, then one line of keys and scale */
+.strip { flex: 1; min-height: 0; display: flex; }
+.strip > div { display: flex; min-width: 0; }
+.strip > :nth-child(1) { flex: none; } .strip > :nth-child(2) { flex: 1; } .strip > :nth-child(3) { flex: none; }
+.strip > div + div { border-left: .12rem solid var(--rule); }
+.sec { display: flex; flex-direction: column; gap: .15rem; min-width: 0; width: 100%; padding: .1rem .55rem 0; }
+.sec-hd { display: flex; align-items: center; gap: .25rem; height: 1rem; font-size: .85rem; font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); white-space: nowrap; }
+.sec-hd .ic { width: 1rem; height: 1rem; }
+.sec-hd em { color: var(--ink); font-size: .95rem; } .hand .sec-hd { color: var(--ink); } .hand .sec-hd em { color: var(--brick); }
+.sec-hd span { margin-left: auto; padding-left: .5rem; } .sec-hd span b { color: var(--money); font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.sec-hd .plan { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink); letter-spacing: .03em; }
+.plan em { font-weight: 700; } .plan .ok { color: var(--leaf); } .plan .bad { color: var(--brick); }
+.sec-row { flex: 1; display: flex; align-items: center; gap: .35rem; min-width: 0; }
+.hand-ic { width: 3.1rem; height: 3.1rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e6f0f7; border: .14rem solid var(--ink); box-shadow: inset 0 0 0 .22rem var(--gold); }
+.hand-ic .ic { width: 2.3rem; height: 2.3rem; }
+.pips { display: flex; gap: .12rem; }
+.pips i { width: .55rem; height: 1.15rem; border: .11rem solid var(--ink); border-radius: .2rem; background: var(--card); }
+.pips i.on { background: var(--water); }
+.hand-num { font: 800 1.9rem/1 var(--serif); color: var(--water); } .hand-num small { font-size: 1.1rem; color: var(--ink); }
+.hand-detail { max-width: 8rem; font-size: .9rem; line-height: 1.1; color: var(--soft); text-transform: uppercase; }
+.seeds .sec-row, .crate .sec-row { gap: .3rem; }
+.packet, .produce { flex: 1 1 0; max-width: 7.8rem; min-width: 0; display: flex; align-items: center; gap: .15rem; height: 3.1rem; padding: 0 .3rem 0 0; border: .11rem solid #c9bda3; border-radius: .45rem; background: var(--paper); }
+.packet .th, .produce .th { width: 2.8rem; height: 2.8rem; margin-right: -.1rem; }
+.packet div, .produce div { min-width: 0; display: flex; flex-direction: column; gap: .15rem; line-height: 1; }
+.packet b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; }
+.packet i, .produce i { font-size: 1rem; font-weight: 700; color: var(--soft); white-space: nowrap; }
+.packet.sel { border: .15rem solid var(--ink); background: #fff2c6; box-shadow: 0 0 0 .15rem var(--gold); }
+.packet.late b { color: var(--brick); }
+.produce { flex: none; width: 4.9rem; }
+.produce b { font: 800 1.2rem/1 var(--serif); } .produce i { color: var(--money); }
+
+/* Keys on the left (quiet grey), the game's scale on the right (bold numbers), as one line */
+.hud-keys { flex: none; height: 1.2rem; margin: 0 .25rem; border-top: .11rem dotted var(--rule); }
+.keybar { display: flex; align-items: center; gap: .7rem; height: 100%; color: #9a9080; font-size: .85rem; line-height: 1; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+.keys { display: flex; gap: .4rem; flex: none; }
+.keys span { display: flex; align-items: center; gap: .18rem; }
+.keybar kbd { min-width: .95rem; height: .95rem; padding: 0 .18rem; border: .09rem solid #b9ad95; border-bottom-width: .14rem; color: #8a8174; font-size: .85rem; }
+/* Scale claims: whole items only; one that does not fit wraps onto a hidden second line. */
+.scale { flex: 1 1 auto; min-width: 0; height: 1.2rem; overflow: hidden; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 .55rem; }
+.scale li { display: flex; align-items: center; gap: .2rem; height: 1.2rem; font-weight: 700; color: var(--ink); }
+.scale b { font: 800 1.05rem/1 var(--serif); color: var(--brick); letter-spacing: 0; }
